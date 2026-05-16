@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import BootScreen from './components/BootScreen';
 import Desktop from './components/Desktop';
 
@@ -12,6 +13,7 @@ function App() {
       ) : (
         <Desktop />
       )}
+      <Analytics />
     </>
   );
 }
