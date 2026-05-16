@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+@theme {
+  --color-brand-pink: #ffb6c1;
+  --color-brand-hotpink: #ff69b4;
+  --color-brand-purple: #dda0dd;
+  --color-brand-dark: #1a1a2e;
+  --color-brand-glow: rgba(255, 182, 193, 0.6);
+  --color-win98-bg: #ff9ecd; /* A bright, saturated retro pink */
+  --color-win98-gray: #c0c0c0;
+  --color-win98-darkgray: #808080;
+  --color-win98-lightgray: #dfdfdf;
+  --color-win98-title-left: #ff69b4;
+  --color-win98-title-right: #ffb6c1;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    background-color: var(--color-win98-bg);
+    color: black;
+  }
+}
+
+/* Windows 98 Outset Border Utility */
+.win98-outset {
+  background: var(--color-win98-gray);
+  border-top: 2px solid white;
+  border-left: 2px solid white;
+  border-right: 2px solid var(--color-win98-darkgray);
+  border-bottom: 2px solid var(--color-win98-darkgray);
+  box-shadow: inset -1px -1px #000, inset 1px 1px var(--color-win98-lightgray);
+}
+
+/* Windows 98 Inset Border Utility */
+.win98-inset {
+  background: white;
+  border-top: 2px solid var(--color-win98-darkgray);
+  border-left: 2px solid var(--color-win98-darkgray);
+  border-right: 2px solid white;
+  border-bottom: 2px solid white;
+  box-shadow: inset 1px 1px #000, inset -1px -1px var(--color-win98-lightgray);
+}
+
+/* Window Drag Handle - prevents selecting text while dragging */
+.drag-handle {
+  cursor: grab;
+  user-select: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Custom Scrollbar for inner windows */
+::-webkit-scrollbar {
+  width: 16px;
+  background: var(--color-win98-lightgray);
+}
+::-webkit-scrollbar-track {
+  background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAABZJREFUeNpi2rVq1X8GBmYwYEQBAgwQAASJAgx9T0jBAAAAAElFTkSuQmCC') repeat;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-win98-gray);
+  border-top: 2px solid white;
+  border-left: 2px solid white;
+  border-right: 2px solid var(--color-win98-darkgray);
+  border-bottom: 2px solid var(--color-win98-darkgray);
+}
+::-webkit-scrollbar-button {
+  background: var(--color-win98-gray);
+  display: block;
+  height: 16px;
+  width: 16px;
+  border-top: 2px solid white;
+  border-left: 2px solid white;
+  border-right: 2px solid var(--color-win98-darkgray);
+  border-bottom: 2px solid var(--color-win98-darkgray);
+}
+
+/* Retro noise pattern for background */
+.retro-bg {
+  background-color: var(--color-win98-bg);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Global Retro Pixelation Overrides */
+* {
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video {
+  image-rendering: pixelated;
+}
